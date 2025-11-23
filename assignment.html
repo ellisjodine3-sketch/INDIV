@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Services Portal</title>
+
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto; padding: 20px;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 24px; }
+
+        .page { min-height: 80vh; }
+
+        
+        .page1-layout {
+            display: flex;
+            gap: 20px;
+        }
+
+        .photo-column {
+            flex: 1;
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+
+        .photo-placeholder {
+            width: 100%; height: 300px;
+            background: #bdc3c7;
+            border: 2px dashed #7f8c8d;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px; color: #7f8c8d;
+        }
+
+        .content-column {
+            flex: 1;
+            background: white; padding: 20px; border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .section { margin-bottom: 25px; }
+
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        ul { list-style: none; padding-left: 20px; }
+        li { margin-bottom: 8px; position: relative; }
+        li:before {
+            content: "•"; color: #3498db; font-weight: bold;
+            position: absolute; left: -15px;
+        }
+
+        .sub-list { padding-left: 20px; }
+        .sub-list li:before { content: "›"; }
+
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .dead-link { color: #7f8c8d; cursor: not-allowed; }
+        .dead-link:hover { text-decoration: none; color: #7f8c8d; }
+
+        .page-indicator {
+            text-align: center; margin: 15px 0; color: #7f8c8d;
+        }
+
+        .hidden { display: none; }
+
+        
+        .page2-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+        }
+
+        .left-col, .center-col, .right-col {
+            background: white;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .left-col a, .right-col a {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+       
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+
+        input[type="text"], select {
+            width: 100%; padding: 8px;
+            border: 1px solid #bdc3c7; border-radius: 4px;
+        }
+
+        .radio-group { display: flex; gap: 15px; }
+        .checkbox-group label { margin-right: 15px; }
+
+        .terms {
+            margin-top: 20px;
+            padding: 10px;
+            background: #ecf0f1;
+            border-radius: 4px;
+        }
+
+        .help-box {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none; border-radius: 4px;
+            cursor: pointer; font-size: 16px;
+        }
+        button:hover { background: #2980b9; }
+
+        @media (max-width: 768px) {
+            .page1-layout { flex-direction: column; }
+            .page2-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>Information for Current Students</h1>
+    </header>
+
+   
+    <div id="page1" class="page">
+
+        <div class="page1-layout">
+
+            <div class="photo-column">
+                <div class="photo-placeholder">
+                  <img src="image.png" alt="student image"style="width:300;" height="300" object-fit:cover; border-radius: 25px; ">"
+                </div>
+                <p><a href="#" onclick="showPage('page2')">Links to page 2</a></p>
+            </div>
+
+            <div class="content-column">
+                <div class="section">
+                    <h2>Academic Resources</h2>
+                    <ul>
+                        <li>Handbook
+                            <ul class="sub-list">
+                                <li>Undergrad</li>
+                                <li>Graduate</li>
+                            </ul>
+                        </li>
+                        <li>Module Selection Guide</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>Student Services</h2>
+                    <ul>
+                        <li>Accommodation</li>
+                        <li>Admissions</li>
+                        <li>Financial Aid</li>
+                         <li>Graduation</li>
+                        <li>Medical Centre</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>Online Applications</h2>
+                    <ul>
+                        <li>Add/Drop</li>
+                        <li><a href="#" onclick="showPage('page2')">Boarding</a></li>
+                        <li>Medical Centre Appointment</li>
+                        <li>Fee Payment</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="page-indicator">Page 1</div>
+    </div>
+
+    <div id="page2" class="page hidden">
+
+        <div class="page2-layout">
+
+            <div class="left-col">
+                <h3>Navigation</h3>
+                <a href="#" onclick="showPage('page1')">Back to Student Main</a>
+                <a href="#" class="dead-link">TERMS & CONDITIONS</a>
+            </div>
+  
+            <div class="center-col">
+                <h2>Apply for Boarding</h2>
+
+                <form>
+
+                    <div class="form-group">
+                        <label>Preferred Hall/Residence</label>
+                        <select>
+                            <option>Select a residence</option>
+                            <option>Lionel</option>
+                            <option>Mavis</option>
+                            <option>St. Grayside</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Surname</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Middle Initial</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender"> Male</label>
+                            <label><input type="radio" name="gender"> Female</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Known ailments (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox"> Wet hands</label>
+                            <label><input type="checkbox"> Smelly feet</label>
+                            <label><input type="checkbox"> Dry Eyes</label>
+                            <label><input type="checkbox"> Bright lights allergy</label>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <label><input type="checkbox"> I agree to the Terms & Conditions</label>
+                    </div>
+
+                    <div style="text-align:center; margin-top:20px;">
+                        <button type="button" class="dead-link">APPLY</button>
+                    </div>
+
+                </form>
+            </div>
+
+            
+            <div class="right-col">
+                <h3>Any questions?</h3>
+                <p>Any member of our student services team will be happy to help</p>
+                <a href="#" class="dead-link">Contact Us</a>
+
+                <div class="help-box">
+                    <strong>Support Team</strong><br>
+                    Monday–Friday
+                </div>
+            </div>
+
+        </div>
+
+        <div class="page-indicator">Page 2</div>
+    </div>
+
+</div>
+
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById(pageId).classList.remove('hidden');
+}
+
+document.querySelectorAll('.dead-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('This link is currently unavailable');
+    });
+});
+</script>
+
+</body>
+</html>
+ 
